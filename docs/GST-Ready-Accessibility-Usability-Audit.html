@@ -1,0 +1,1615 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GST Ready — Accessibility &amp; Usability Audit (14 December 2026)</title>
+    <style>
+      /* =========================================================
+         GST Ready Accessibility & Usability Audit — Editable Source
+         Export to PDF via Chrome/Edge Print (13.333in x 7.5in,
+         Margins: None, Background graphics: Enabled)
+         ========================================================= */
+
+      :root {
+        --navy-deep: #0b224b;
+        --navy-primary: #173b65;
+        --teal-accent: #0e8a98;
+        --gold-accent: #e8a838;
+        --gold-text: #f3b544;
+        --surface-white: #ffffff;
+        --surface-soft: #f1f5fa;
+        --surface-subtle: #f7f9fc;
+        --border-light: #dce4ef;
+        --text-dark: #162235;
+        --text-body: #2c3b52;
+        --text-muted: #52627a;
+        --status-obs-bg: #e7f5f7;
+        --status-obs-text: #0a5f6a;
+        --status-hyp-bg: #fef6e6;
+        --status-hyp-text: #8a5600;
+        --danger-text: #a12622;
+      }
+
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #d8dee8;
+        color: var(--text-dark);
+        font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol {
+        margin: 0;
+      }
+
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 24px;
+      }
+
+      .slide {
+        position: relative;
+        width: 13.333in;
+        height: 7.5in;
+        padding: 0.62in 0.72in 0.7in;
+        background: var(--surface-white);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 28px rgba(11, 34, 75, 0.14);
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .slide--navy {
+        background: var(--navy-deep);
+        color: #ffffff;
+      }
+
+      .serif {
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+
+      .slide-title {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 30pt;
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--navy-deep);
+        letter-spacing: -0.015em;
+      }
+
+      .slide--navy .slide-title {
+        color: #ffffff;
+      }
+
+      .slide-subtitle {
+        margin-top: 8px;
+        font-size: 12.5pt;
+        line-height: 1.4;
+        color: var(--text-muted);
+      }
+
+      .slide-footer {
+        position: absolute;
+        left: 0.72in;
+        right: 0.72in;
+        bottom: 0.34in;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 9.5pt;
+        color: var(--text-muted);
+      }
+
+      .slide--navy .slide-footer {
+        color: rgba(255, 255, 255, 0.68);
+      }
+
+      /* Cover & Conclusion */
+      .cover-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 0.55in;
+        align-items: center;
+      }
+
+      .cover-eyebrow {
+        font-size: 13pt;
+        font-weight: 700;
+        color: var(--gold-text);
+        margin-bottom: 14px;
+      }
+
+      .cover-title {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 40pt;
+        font-weight: 700;
+        line-height: 1.12;
+        color: #ffffff;
+        margin-bottom: 26px;
+      }
+
+      .cover-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13pt;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.92);
+        margin-bottom: 26px;
+      }
+
+      .status-pill {
+        display: inline-block;
+        padding: 14px 18px;
+        border: 1.5px solid var(--gold-accent);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 11pt;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.94);
+        max-width: 96%;
+      }
+
+      .evidence-summary-box {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 12px;
+        padding: 24px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .evidence-summary-box h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 16pt;
+        color: var(--gold-text);
+      }
+
+      .evidence-summary-box p {
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .summary-stat-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .summary-stat-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 10.5pt;
+      }
+
+      .summary-stat-list strong {
+        color: var(--gold-text);
+        font-size: 11.5pt;
+      }
+
+      /* Slide 2: Objective & Scope */
+      .two-col-asymmetric {
+        margin-top: 28px;
+        flex: 1;
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 0.5in;
+        align-items: start;
+      }
+
+      .soft-card {
+        background: var(--surface-soft);
+        border-radius: 12px;
+        padding: 26px 28px;
+      }
+
+      .soft-card h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 19pt;
+        color: var(--navy-deep);
+        margin-bottom: 14px;
+      }
+
+      .soft-card p {
+        font-size: 12.5pt;
+        line-height: 1.55;
+        color: var(--text-body);
+      }
+
+      .soft-card p + p {
+        margin-top: 14px;
+      }
+
+      .scope-heading {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 19pt;
+        color: var(--navy-deep);
+        margin-bottom: 16px;
+      }
+
+      .teal-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .teal-list li {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12.5pt;
+        line-height: 1.35;
+        color: var(--text-dark);
+      }
+
+      .teal-square {
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+        background: var(--teal-accent);
+        flex-shrink: 0;
+      }
+
+      .teal-outline-box {
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        border: 2px solid var(--teal-accent);
+        flex-shrink: 0;
+      }
+
+      .scope-disclaimer {
+        margin-top: 16px;
+        font-size: 12pt;
+        font-style: italic;
+        font-weight: 600;
+        color: var(--danger-text);
+      }
+
+      /* Slide 3: Methodology */
+      .method-grid {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .method-card {
+        background: var(--surface-soft);
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .method-card-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .badge-teal {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--teal-accent);
+        color: #ffffff;
+        font-size: 10.5pt;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .badge-navy {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--navy-deep);
+        color: #ffffff;
+        font-size: 11pt;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .method-card h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 13.5pt;
+        color: var(--navy-deep);
+      }
+
+      .method-card p {
+        font-size: 10.8pt;
+        line-height: 1.48;
+        color: var(--text-body);
+      }
+
+      .classification-strip {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 16px;
+      }
+
+      .class-box {
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        padding: 15px 18px;
+        background: var(--surface-white);
+      }
+
+      .class-box--pending {
+        background: var(--navy-deep);
+        color: #ffffff;
+        border-color: var(--navy-deep);
+      }
+
+      .class-box h3 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 12pt;
+        color: var(--navy-deep);
+        margin-bottom: 8px;
+      }
+
+      .class-box--pending h3 {
+        color: var(--gold-text);
+      }
+
+      .class-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 10pt;
+        line-height: 1.42;
+        color: var(--text-body);
+      }
+
+      .class-box--pending .class-list {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* Screenshot frames & annotated SCR-01 */
+      .screenshot-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      }
+
+      .screenshot-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 7px;
+      }
+
+      .screenshot-caption {
+        margin-top: 10px;
+        font-size: 10.5pt;
+        line-height: 1.4;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .cover-mini-stats {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .cover-mini-stat {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        padding: 8px 10px;
+        text-align: center;
+      }
+
+      .cover-mini-stat strong {
+        display: block;
+        font-size: 13pt;
+        color: var(--gold-text);
+      }
+
+      .cover-mini-stat span {
+        font-size: 8.5pt;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      /* Slide 4: Visual inspection SCR-01 */
+      .scr-layout {
+        margin-top: 14px;
+        flex: 1;
+        display: grid;
+        grid-template-columns: 0.96fr 1.04fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .scr-visual-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .scr-annotated-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1024 / 581;
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 4px 14px rgba(11, 34, 75, 0.08);
+      }
+
+      .scr-annotated-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .callout-pin {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        margin-left: -12px;
+        margin-top: -12px;
+        border-radius: 50%;
+        background: #d99116;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        font-size: 10pt;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .scr-caption-box {
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        padding: 11px 14px;
+        font-size: 9.2pt;
+        line-height: 1.45;
+        color: var(--text-body);
+      }
+
+      .scr-caption-box strong {
+        color: var(--navy-deep);
+      }
+
+      .observations-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .obs-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 7px 11px;
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        background: var(--surface-white);
+      }
+
+      .obs-row .badge-navy {
+        width: 26px;
+        height: 26px;
+        font-size: 10pt;
+        margin-top: 2px;
+      }
+
+      .obs-title {
+        font-size: 10.2pt;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--text-dark);
+      }
+
+      .obs-wcag {
+        margin-top: 1px;
+        font-size: 9pt;
+        font-weight: 600;
+        color: var(--navy-primary);
+      }
+
+      .obs-note {
+        margin-top: 1px;
+        font-size: 8.9pt;
+        line-height: 1.3;
+        color: var(--text-muted);
+      }
+
+      /* Slides 5 & 6: Evidence Log Tables */
+      .evidence-table {
+        margin-top: 18px;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.4pt;
+        line-height: 1.38;
+      }
+
+      .evidence-table th {
+        background: var(--navy-deep);
+        color: #ffffff;
+        text-align: left;
+        font-weight: 700;
+        padding: 9px 10px;
+        border: 1px solid var(--navy-deep);
+      }
+
+      .evidence-table td {
+        padding: 9px 10px;
+        border: 1px solid var(--border-light);
+        vertical-align: top;
+        color: var(--text-body);
+      }
+
+      .evidence-table tbody tr:nth-child(even) {
+        background: var(--surface-subtle);
+      }
+
+      .finding-id {
+        font-weight: 700;
+        color: var(--navy-deep);
+        white-space: nowrap;
+      }
+
+      .status-tag {
+        display: inline-block;
+        padding: 3px 7px;
+        border-radius: 5px;
+        font-size: 8.6pt;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .status-tag--obs {
+        background: var(--status-obs-bg);
+        color: var(--status-obs-text);
+      }
+
+      .status-tag--hyp {
+        background: var(--status-hyp-bg);
+        color: var(--status-hyp-text);
+      }
+
+      .table-footnote {
+        margin-top: 12px;
+        font-size: 9.8pt;
+        line-height: 1.45;
+        font-style: italic;
+        color: var(--text-muted);
+      }
+
+      /* Slide 7: Verified Reference Info */
+      .three-cards {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .ref-card {
+        background: var(--surface-soft);
+        border-radius: 12px;
+        padding: 24px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .ref-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--teal-accent);
+        color: #ffffff;
+        font-size: 13pt;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ref-card h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 15.5pt;
+        color: var(--navy-deep);
+      }
+
+      .ref-card p {
+        font-size: 11.2pt;
+        line-height: 1.5;
+        color: var(--text-body);
+      }
+
+      .applicability-callout {
+        margin-top: 18px;
+        padding: 14px 18px;
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        background: var(--surface-white);
+        font-size: 10.2pt;
+        line-height: 1.48;
+        color: var(--text-body);
+      }
+
+      .applicability-callout strong {
+        color: var(--navy-deep);
+      }
+
+      /* Slide 8: Proposed Improvements */
+      .improvements-grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 22px;
+      }
+
+      .improvement-item {
+        background: var(--surface-soft);
+        border-radius: 10px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 11.8pt;
+        line-height: 1.38;
+        color: var(--text-dark);
+      }
+
+      /* Slide 9: Pending Testing */
+      .pending-grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 0.55in;
+        align-items: start;
+      }
+
+      .pending-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .pending-list li {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12.5pt;
+        color: var(--text-dark);
+      }
+
+      .navy-status-card {
+        background: var(--navy-deep);
+        color: #ffffff;
+        border-radius: 12px;
+        padding: 28px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .navy-status-card h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 16.5pt;
+        color: var(--gold-text);
+      }
+
+      .navy-status-card p {
+        font-size: 11.5pt;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      /* Slide 10: References */
+      .references-list {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .reference-card {
+        background: var(--surface-soft);
+        border-radius: 10px;
+        padding: 16px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .reference-card h2 {
+        font-size: 12.5pt;
+        font-weight: 700;
+        color: var(--navy-deep);
+      }
+
+      .reference-card p {
+        font-size: 10.5pt;
+        color: var(--text-body);
+        word-break: break-all;
+      }
+
+      /* Slide 11: Conclusion */
+      .conclusion-body {
+        font-size: 14pt;
+        line-height: 1.58;
+        color: rgba(255, 255, 255, 0.92);
+        margin-top: 22px;
+      }
+
+      .conclusion-callout {
+        margin-top: 32px;
+        font-size: 12.5pt;
+        font-style: italic;
+        line-height: 1.5;
+        color: var(--gold-text);
+      }
+
+      @media print {
+        html,
+        body {
+          background: transparent;
+        }
+
+        .deck {
+          display: block;
+          padding: 0;
+        }
+
+        .slide {
+          margin: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide--navy" aria-label="Cover">
+        <div class="cover-grid">
+          <div>
+            <p class="cover-eyebrow">GST Ready</p>
+            <h1 class="cover-title">Accessibility &amp; Usability Audit</h1>
+            <div class="cover-meta">
+              <p>Audited system: Official GST Registration Portal (gst.gov.in)</p>
+              <p>Reference standard: WCAG 2.2 Level AA</p>
+              <p>Audit date: 14 December 2026</p>
+            </div>
+            <div class="status-pill">
+              Status: Desk research and Chrome screenshot visual inspection complete (0 verified
+              failures recorded). Keyboard, NVDA and automated accessibility testing remain pending.
+            </div>
+          </div>
+
+          <div>
+            <div class="screenshot-card">
+              <img
+                src="./assets/gst-portal-registration.png"
+                alt="Screenshot of the official GST Portal New Registration page"
+              />
+            </div>
+            <p class="screenshot-caption">
+              Registration page of the official GST portal (SCR-01, captured 14 December 2026)
+            </p>
+            <div class="cover-mini-stats">
+              <div class="cover-mini-stat">
+                <strong>6</strong>
+                <span>Visual observations</span>
+              </div>
+              <div class="cover-mini-stat">
+                <strong>6</strong>
+                <span>Hypotheses</span>
+              </div>
+              <div class="cover-mini-stat">
+                <strong>0</strong>
+                <span>Verified failures</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>1</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 2: AUDIT OBJECTIVE AND SCOPE -->
+      <section class="slide" aria-label="Audit objective and scope">
+        <h1 class="slide-title">Audit objective and scope</h1>
+        <div class="two-col-asymmetric">
+          <div class="soft-card">
+            <h2>Objective</h2>
+            <p>
+              Evaluate the GST registration experience for Indian small business owners, especially
+              first-time applicants, mobile users and people relying on keyboard or screen-reader
+              assistive technology.
+            </p>
+            <p>
+              Document observable usability and accessibility risks, separate verified facts from
+              hypotheses, and inform design requirements for GST Ready — an independent pre-filing
+              preparation assistant.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="scope-heading">Scope</h2>
+            <ul class="teal-list">
+              <li>
+                <span class="teal-square" aria-hidden="true"></span>
+                <span>Initial registration and user credentials (Part A)</span>
+              </li>
+              <li>
+                <span class="teal-square" aria-hidden="true"></span>
+                <span>Business and applicant details</span>
+              </li>
+              <li>
+                <span class="teal-square" aria-hidden="true"></span>
+                <span>Promoters, partners and authorised signatories</span>
+              </li>
+              <li>
+                <span class="teal-square" aria-hidden="true"></span>
+                <span>Principal place of business address</span>
+              </li>
+              <li>
+                <span class="teal-square" aria-hidden="true"></span>
+                <span>Goods and services (HSN/SAC)</span>
+              </li>
+              <li>
+                <span class="teal-square" aria-hidden="true"></span>
+                <span>Bank account information (optional at initial filing)</span>
+              </li>
+              <li>
+                <span class="teal-square" aria-hidden="true"></span>
+                <span>OTP verification, CAPTCHA and error recovery</span>
+              </li>
+            </ul>
+            <p class="scope-disclaimer">No live registration is submitted during this audit.</p>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>2</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 3: AUDIT METHODOLOGY -->
+      <section class="slide" aria-label="Audit methodology">
+        <h1 class="slide-title">Audit methodology</h1>
+        <p class="slide-subtitle">
+          Evaluation activities completed as of 14 December 2026 and testing still pending
+        </p>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <div class="method-card-header">
+              <span class="badge-teal" aria-hidden="true">1</span>
+              <h2>Desktop browser inspection (Chrome on Windows)</h2>
+            </div>
+            <p>
+              Initial entry to the official GST New Registration page was inspected in desktop
+              Google Chrome on Windows to review form layout, labels, controls and viewport
+              presentation.
+            </p>
+          </article>
+
+          <article class="method-card">
+            <div class="method-card-header">
+              <span class="badge-teal" aria-hidden="true">2</span>
+              <h2>Official GST documentation review</h2>
+            </div>
+            <p>
+              Reviewed official GST portal user manuals and the Bank Accounts FAQ to verify the
+              registration sequence, section structure and optionality rules before testing live
+              multi-tab flows.
+            </p>
+          </article>
+
+          <article class="method-card">
+            <div class="method-card-header">
+              <span class="badge-teal" aria-hidden="true">3</span>
+              <h2>Screenshot-based visual inspection</h2>
+            </div>
+            <p>
+              Captured screenshot SCR-01 (14 December 2026) and annotated six visible UI cues
+              (progress indicators, required markers, tooltip trigger, placeholder contrast and fold
+              notice) for targeted verification.
+            </p>
+          </article>
+
+          <article class="method-card">
+            <div class="method-card-header">
+              <span class="badge-teal" aria-hidden="true">4</span>
+              <h2>WCAG 2.2 Level AA evaluation framework</h2>
+            </div>
+            <p>
+              Mapped observations strictly to applicable WCAG 2.2 Level A and AA criteria. Items
+              outside Level AA scope (such as Level AAA readability) are tracked separately as
+              usability guidance.
+            </p>
+          </article>
+        </div>
+
+        <div class="classification-strip">
+          <div class="class-box">
+            <h3>Evidence classification rules</h3>
+            <ul class="class-list">
+              <li>
+                <strong>Confirmed observation:</strong> Directly visible in screenshot SCR-01 or
+                stated in official documentation.
+              </li>
+              <li>
+                <strong>Investigation hypothesis:</strong> Potential barrier requiring live DOM,
+                contrast, keyboard or screen-reader testing.
+              </li>
+              <li>
+                <strong>Verified failure:</strong> Confirmed non-conformance backed by recorded test
+                evidence (<strong>0 recorded so far</strong>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="class-box class-box--pending">
+            <h3>Testing still pending</h3>
+            <ul class="class-list">
+              <li>• Keyboard-only navigation &amp; focus order</li>
+              <li>• NVDA screen-reader announcements</li>
+              <li>• Automated accessibility scan (axe / Lighthouse)</li>
+              <li>• Exact colour contrast &amp; mobile 320px reflow checks</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>3</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 4: VISUAL INSPECTION OF SCR-01 -->
+      <section class="slide" aria-label="Visual inspection of portal screenshot SCR-01">
+        <h1 class="slide-title">Visual inspection of portal screenshot (SCR-01)</h1>
+        <p class="slide-subtitle">
+          Six confirmed visual observations to verify against WCAG 2.2 Level AA (not verified
+          failures)
+        </p>
+
+        <div class="scr-layout">
+          <div class="scr-visual-col">
+            <div class="scr-annotated-frame">
+              <img
+                src="./assets/gst-portal-registration.png"
+                alt="Annotated screenshot SCR-01 of the GST Portal New Registration page showing callouts 1 through 6"
+              />
+              <span class="callout-pin" style="left: 51%; top: 24.5%;" aria-hidden="true">1</span>
+              <span class="callout-pin" style="left: 56%; top: 37.5%;" aria-hidden="true">2</span>
+              <span class="callout-pin" style="left: 38.5%; top: 46.5%;" aria-hidden="true">3</span>
+              <span class="callout-pin" style="left: 36.5%; top: 64.5%;" aria-hidden="true">4</span>
+              <span class="callout-pin" style="left: 42%; top: 78.2%;" aria-hidden="true">5</span>
+              <span class="callout-pin" style="left: 41.5%; top: 96.5%;" aria-hidden="true">6</span>
+            </div>
+
+            <div class="scr-caption-box">
+              <strong>Screenshot SCR-01:</strong> Official GST Portal — New Registration (Part A),
+              captured in Chrome on Windows on <strong>14 December 2026</strong>. Visual inspection
+              only; DOM, keyboard, contrast and NVDA verification remain pending.
+            </div>
+          </div>
+
+          <div class="observations-list">
+            <div class="obs-row">
+              <span class="badge-navy" aria-hidden="true">1</span>
+              <div>
+                <div class="obs-title">Progress steps differ visually by colour fill</div>
+                <div class="obs-wcag">WCAG 1.4.1 (A), 1.3.1 (A)</div>
+                <div class="obs-note">
+                  Step 1 is orange and Step 2 is grey. Check whether programmatic state
+                  (<code>aria-current="step"</code> or text) exists; 2.4.6 removed as labels are
+                  clear.
+                </div>
+              </div>
+            </div>
+
+            <div class="obs-row">
+              <span class="badge-navy" aria-hidden="true">2</span>
+              <div>
+                <div class="obs-title">Required fields flagged by a red dot (&bull;)</div>
+                <div class="obs-wcag">WCAG 3.3.2 (A), 1.3.1 (A)</div>
+                <div class="obs-note">
+                  A small red dot accompanies each required label and legend; verify whether
+                  <code>required</code> / <code>aria-required</code> is programmatically exposed.
+                </div>
+              </div>
+            </div>
+
+            <div class="obs-row">
+              <span class="badge-navy" aria-hidden="true">3</span>
+              <div>
+                <div class="obs-title">Info icon beside &ldquo;I am a&rdquo; dropdown</div>
+                <div class="obs-wcag">
+                  WCAG 2.1.1 (A), 4.1.2 (A); 1.4.13 (AA) if hover/focus triggered
+                </div>
+                <div class="obs-note">
+                  Verify keyboard reachability and accessible name. WCAG 1.4.13 applies only if
+                  revealed on hover/focus rather than click.
+                </div>
+              </div>
+            </div>
+
+            <div class="obs-row">
+              <span class="badge-navy" aria-hidden="true">4</span>
+              <div>
+                <div class="obs-title">District label displays no mandatory marker</div>
+                <div class="obs-wcag">WCAG 3.3.2 (A) — conditional on validation rules</div>
+                <div class="obs-note">
+                  Applies only if District is mandatory on submission or dynamically required after
+                  selecting State/UT.
+                </div>
+              </div>
+            </div>
+
+            <div class="obs-row">
+              <span class="badge-navy" aria-hidden="true">5</span>
+              <div>
+                <div class="obs-title">Input placeholder text appears pale grey</div>
+                <div class="obs-wcag">WCAG 1.4.3 (AA)</div>
+                <div class="obs-note">
+                  Visible labels sit above inputs (so 3.3.2 is not triggered by placeholders alone);
+                  measure placeholder contrast against 4.5:1.
+                </div>
+              </div>
+            </div>
+
+            <div class="obs-row">
+              <span class="badge-navy" aria-hidden="true">6</span>
+              <div>
+                <div class="obs-title">Email OTP notice sits at the viewport fold</div>
+                <div class="obs-wcag">Usability observation (not a WCAG failure)</div>
+                <div class="obs-note">
+                  Fold placement does not breach WCAG 3.3.8; 3.3.8 applies specifically to cognitive
+                  tests during authentication/CAPTCHA.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>4</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 5: EVIDENCE LOG PART 1 -->
+      <section class="slide" aria-label="Evidence log: visual observations">
+        <h1 class="slide-title">Evidence log — Visual observations (F-01 to F-06)</h1>
+        <p class="slide-subtitle">
+          Traceable visual items recorded from screenshot SCR-01 (14 December 2026)
+        </p>
+
+        <table class="evidence-table">
+          <thead>
+            <tr>
+              <th style="width: 7%;">Finding ID</th>
+              <th style="width: 15%;">Portal section</th>
+              <th style="width: 13%;">Screenshot ref</th>
+              <th style="width: 28%;">Observation</th>
+              <th style="width: 19%;">WCAG criterion</th>
+              <th style="width: 18%;">Testing status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="finding-id">F-01</td>
+              <td>Registration stepper</td>
+              <td>SCR-01 (Marker 1)</td>
+              <td>
+                Active step (1) and upcoming step (2) differ visually by orange vs grey circle
+                fill.
+              </td>
+              <td>1.4.1 Use of Color (A); 1.3.1 Info &amp; Relationships (A)</td>
+              <td>
+                <span class="status-tag status-tag--obs">Confirmed observation</span><br />DOM state
+                check pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-02</td>
+              <td>Mandatory fields legend &amp; labels</td>
+              <td>SCR-01 (Marker 2)</td>
+              <td>
+                Required fields show a small red dot (&bull;) paired with a top legend; glyph shape
+                accompanies colour.
+              </td>
+              <td>3.3.2 Labels or Instructions (A); 1.3.1 Info &amp; Relationships (A)</td>
+              <td>
+                <span class="status-tag status-tag--obs">Confirmed observation</span><br />ARIA/HTML
+                check pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-03</td>
+              <td>&ldquo;I am a&rdquo; info icon</td>
+              <td>SCR-01 (Marker 3)</td>
+              <td>
+                Small icon button sits inline next to field label; keyboard focusability and trigger
+                type unknown from image.
+              </td>
+              <td>2.1.1 Keyboard (A); 4.1.2 (A); 1.4.13 (AA) if hover/focus</td>
+              <td>
+                <span class="status-tag status-tag--obs">Confirmed observation</span><br />Keyboard
+                &amp; NVDA pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-04</td>
+              <td>District dropdown</td>
+              <td>SCR-01 (Marker 4)</td>
+              <td>
+                District label omits a mandatory dot (&bull;), unlike State/UT and Business Name
+                fields.
+              </td>
+              <td>3.3.2 Labels or Instructions (A) (if conditionally required)</td>
+              <td>
+                <span class="status-tag status-tag--obs">Confirmed observation</span><br />Validation
+                test pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-05</td>
+              <td>Text input placeholders</td>
+              <td>SCR-01 (Marker 5)</td>
+              <td>
+                Placeholder prompts (PAN, Legal Name, Email) appear pale grey inside white inputs
+                beneath visible labels.
+              </td>
+              <td>1.4.3 Contrast (Minimum) (AA)</td>
+              <td>
+                <span class="status-tag status-tag--obs">Confirmed observation</span><br />Contrast
+                measurement pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-06</td>
+              <td>Email OTP helper text</td>
+              <td>SCR-01 (Marker 6)</td>
+              <td>
+                Notice (&ldquo;OTP will be sent...&rdquo;) sits at the bottom edge of the initial
+                desktop viewport.
+              </td>
+              <td>Usability note only (no direct WCAG 2.2 AA breach)</td>
+              <td>
+                <span class="status-tag status-tag--obs">Confirmed observation</span><br />Scroll/reflow
+                check pending
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="table-footnote">
+          0 verified failures are recorded in this log. All visual observations require live browser
+          and assistive-technology verification before a pass or fail outcome is assigned.
+        </p>
+
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>5</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 6: EVIDENCE LOG PART 2 -->
+      <section class="slide" aria-label="Evidence log: investigation hypotheses">
+        <h1 class="slide-title">Evidence log — Investigation hypotheses (F-07 to F-12)</h1>
+        <p class="slide-subtitle">
+          Hypotheses derived from official GST documentation and scoped audit areas requiring live
+          testing
+        </p>
+
+        <table class="evidence-table">
+          <thead>
+            <tr>
+              <th style="width: 7%;">Finding ID</th>
+              <th style="width: 15%;">Portal section</th>
+              <th style="width: 13%;">Screenshot ref</th>
+              <th style="width: 28%;">Observation / Hypothesis</th>
+              <th style="width: 19%;">WCAG criterion</th>
+              <th style="width: 18%;">Testing status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="finding-id">F-07</td>
+              <td>OTP &amp; CAPTCHA verification</td>
+              <td>Pending capture (below fold / Step 2)</td>
+              <td>
+                Evaluate whether CAPTCHA offers non-visual alternatives and whether OTP/TRN entry
+                avoids cognitive barriers.
+              </td>
+              <td>1.1.1 (A); 3.3.2 (A); 3.3.8 Accessible Authentication (AA)</td>
+              <td>
+                <span class="status-tag status-tag--hyp">Investigation hypothesis</span><br />Live
+                workflow test pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-08</td>
+              <td>Multi-tab application flow</td>
+              <td>Pending capture (Part B tabs)</td>
+              <td>
+                Verify whether tab state, section completion and cross-page navigation cues are clear
+                and consistent.
+              </td>
+              <td>1.3.1 (A); 4.1.2 (A); 2.4.6 (AA); 3.2.3 (AA) across pages</td>
+              <td>
+                <span class="status-tag status-tag--hyp">Investigation hypothesis</span><br />Part B
+                inspection pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-09</td>
+              <td>Validation &amp; error recovery</td>
+              <td>Pending capture (submit state)</td>
+              <td>
+                Check whether validation errors are announced to NVDA, identified in text and paired
+                with fix guidance.
+              </td>
+              <td>3.3.1 Error Identification (A); 3.3.3 Error Suggestion (AA)</td>
+              <td>
+                <span class="status-tag status-tag--hyp">Investigation hypothesis</span><br />Error
+                state test pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-10</td>
+              <td>Form controls &amp; labels</td>
+              <td>SCR-01 &amp; Part B sections</td>
+              <td>
+                Confirm every input, select and button has programmatic label association, role and
+                current value.
+              </td>
+              <td>1.3.1 (A); 3.3.2 (A); 4.1.2 Name, Role, Value (A)</td>
+              <td>
+                <span class="status-tag status-tag--hyp">Investigation hypothesis</span><br />DOM &amp;
+                axe scan pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-11</td>
+              <td>Focus visibility &amp; boundaries</td>
+              <td>All audited sections</td>
+              <td>
+                Test keyboard focus visibility, check whether sticky bars obscure focus, and verify
+                3:1 control border contrast.
+              </td>
+              <td>2.4.7 (AA); 2.4.11 (AA) if overlapped; 1.4.11 (AA)</td>
+              <td>
+                <span class="status-tag status-tag--hyp">Investigation hypothesis</span><br />Keyboard
+                pass pending
+              </td>
+            </tr>
+            <tr>
+              <td class="finding-id">F-12</td>
+              <td>Mobile layout &amp; touch targets</td>
+              <td>Pending capture (320px viewport)</td>
+              <td>
+                Check 320 CSS px reflow without horizontal scrolling and confirm interactive targets
+                meet 24&times;24 CSS px.
+              </td>
+              <td>1.4.10 Reflow (AA); 2.5.8 Target Size (Minimum) (AA)</td>
+              <td>
+                <span class="status-tag status-tag--hyp">Investigation hypothesis</span><br />Mobile
+                test pending
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="table-footnote">
+          Note on terminology: Dense tax/business jargon (such as TRN, HSN, SAC and constitution
+          types) is tracked as a usability issue; WCAG 3.1.3 (Unusual Words) and 3.1.5 (Reading
+          Level) are Level AAA criteria and excluded from Level AA conformance scoring.
+        </p>
+
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>6</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 7: VERIFIED REFERENCE INFORMATION -->
+      <section class="slide" aria-label="Verified reference information">
+        <h1 class="slide-title">Verified reference information</h1>
+        <p class="slide-subtitle">
+          Confirmed facts from official GST portal documentation (reviewed 14 December 2026)
+        </p>
+
+        <div class="three-cards">
+          <article class="ref-card">
+            <span class="ref-badge" aria-hidden="true">1</span>
+            <h2>Registration process</h2>
+            <p>
+              The official GST Registration User Manual describes a two-stage start: Part A captures
+              basic credentials with mobile and email OTP verification to generate a Temporary
+              Reference Number (TRN).
+            </p>
+          </article>
+
+          <article class="ref-card">
+            <span class="ref-badge" aria-hidden="true">2</span>
+            <h2>Application sections</h2>
+            <p>
+              Part B spans structured tabs including Business Details, Promoter/Partner details,
+              Authorised Signatory, Authorised Representative, Principal Place of Business, and
+              Goods &amp; Services.
+            </p>
+          </article>
+
+          <article class="ref-card">
+            <span class="ref-badge" aria-hidden="true">3</span>
+            <h2>Bank account details</h2>
+            <p>
+              The official GST portal Bank Accounts FAQ confirms that furnishing bank account details
+              is optional and non-mandatory at the time of initial registration.
+            </p>
+          </article>
+        </div>
+
+        <div class="applicability-callout">
+          <strong>WCAG 2.2 Level AA applicability review summary:</strong> Criteria citations in
+          this report were audited for precision. Level AAA readability items (3.1.3, 3.1.5) were
+          separated from Level AA scope; WCAG 3.3.8 was scoped strictly to authentication/CAPTCHA
+          cognitive tests rather than page-fold layout; and conditional criteria (1.4.13 hover/focus
+          content, 2.4.11 focus obscured, 3.3.2 on District) state the exact conditions under which
+          they apply.
+        </div>
+
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>7</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 8: PROPOSED DESIGN IMPROVEMENTS FOR GST READY -->
+      <section class="slide" aria-label="Proposed design improvements for GST Ready">
+        <h1 class="slide-title">Proposed design improvements for GST Ready</h1>
+        <p class="slide-subtitle">
+          Pre-filing assistant design principles informed by observed portal complexity and WCAG 2.2
+          AA
+        </p>
+
+        <div class="improvements-grid">
+          <div class="improvement-item">
+            <span class="badge-navy" aria-hidden="true">1</span>
+            <span>Use plain, everyday language alongside official GST field names</span>
+          </div>
+          <div class="improvement-item">
+            <span class="badge-navy" aria-hidden="true">5</span>
+            <span>Provide full keyboard operability and high-contrast focus outlines</span>
+          </div>
+          <div class="improvement-item">
+            <span class="badge-navy" aria-hidden="true">2</span>
+            <span>Provide concrete examples below unfamiliar fields (PAN, HSN/SAC, IFSC)</span>
+          </div>
+          <div class="improvement-item">
+            <span class="badge-navy" aria-hidden="true">6</span>
+            <span>Offer complete English and Hindi (हिन्दी) language switching</span>
+          </div>
+          <div class="improvement-item">
+            <span class="badge-navy" aria-hidden="true">3</span>
+            <span>Show explicit step progress and let applicants review prior answers</span>
+          </div>
+          <div class="improvement-item">
+            <span class="badge-navy" aria-hidden="true">7</span>
+            <span>Generate a personalised, printable document checklist before portal entry</span>
+          </div>
+          <div class="improvement-item">
+            <span class="badge-navy" aria-hidden="true">4</span>
+            <span>Identify validation errors inline with actionable correction steps</span>
+          </div>
+          <div class="improvement-item">
+            <span class="badge-navy" aria-hidden="true">8</span>
+            <span>Keep user preparation data local to the user&rsquo;s browser only</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>8</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 9: TESTING STILL REQUIRED -->
+      <section class="slide" aria-label="Testing still required">
+        <h1 class="slide-title">Testing still required</h1>
+
+        <div class="pending-grid">
+          <ul class="pending-list">
+            <li>
+              <span class="teal-outline-box" aria-hidden="true"></span>
+              <span>Keyboard-only navigation across all Part A and Part B controls</span>
+            </li>
+            <li>
+              <span class="teal-outline-box" aria-hidden="true"></span>
+              <span>NVDA screen-reader testing on Windows Chrome</span>
+            </li>
+            <li>
+              <span class="teal-outline-box" aria-hidden="true"></span>
+              <span>Mobile viewport (320px) and 400% zoom reflow inspection</span>
+            </li>
+            <li>
+              <span class="teal-outline-box" aria-hidden="true"></span>
+              <span>Exact colour contrast measurements (text, placeholders, borders)</span>
+            </li>
+            <li>
+              <span class="teal-outline-box" aria-hidden="true"></span>
+              <span>Automated accessibility scan (axe DevTools / Lighthouse)</span>
+            </li>
+            <li>
+              <span class="teal-outline-box" aria-hidden="true"></span>
+              <span>Live verification of required markers, error messages and CAPTCHA</span>
+            </li>
+          </ul>
+
+          <aside class="navy-status-card">
+            <h2>Current audit status</h2>
+            <p>
+              <strong>Date:</strong> 14 December 2026
+            </p>
+            <p>
+              Desk research, documentation review and Chrome screenshot visual inspection
+              (<strong>SCR-01</strong>) are complete.
+            </p>
+            <p>
+              <strong>0 verified failures</strong> are claimed at this stage. All 6 visual
+              observations and 6 investigation hypotheses remain unconfirmed until keyboard, NVDA,
+              contrast and automated test evidence is collected.
+            </p>
+          </aside>
+        </div>
+
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>9</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 10: REFERENCES -->
+      <section class="slide" aria-label="References">
+        <h1 class="slide-title">References</h1>
+        <p class="slide-subtitle">Primary sources consulted as of 14 December 2026</p>
+
+        <div class="references-list">
+          <article class="reference-card">
+            <h2>GST Portal: Registration User Manual (Normal Taxpayer)</h2>
+            <p>
+              https://tutorial.gst.gov.in/userguide/registration/Apply_for_Registration_Normal_Taxpayer.htm
+            </p>
+          </article>
+
+          <article class="reference-card">
+            <h2>GST Portal: Bank Accounts FAQ</h2>
+            <p>https://tutorial.gst.gov.in/userguide/registration/Bank_Accounts.htm</p>
+          </article>
+
+          <article class="reference-card">
+            <h2>W3C: Web Content Accessibility Guidelines (WCAG) 2.2</h2>
+            <p>https://www.w3.org/TR/WCAG22/</p>
+          </article>
+
+          <article class="reference-card">
+            <h2>W3C: Understanding Success Criterion 3.3.1 (Error Identification)</h2>
+            <p>https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html</p>
+          </article>
+        </div>
+
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 11: AUDIT CONCLUSION -->
+      <section class="slide slide--navy" aria-label="Audit conclusion">
+        <div class="cover-grid">
+          <div>
+            <h1 class="slide-title" style="font-size: 36pt;">Audit conclusion</h1>
+            <p class="conclusion-body">
+              Official GST registration involves multi-stage verification, technical terminology and
+              strict field requirements. GST Ready addresses these barriers before portal entry
+              through guided plain-language preparation, accessible controls, bilingual support and
+              personalised checklists.
+            </p>
+            <p class="conclusion-callout">
+              A final assessment of the official portal&rsquo;s WCAG 2.2 Level AA conformance
+              requires completing the pending keyboard, NVDA, contrast and automated testing steps
+              and logging verified evidence.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="screenshot-card">
+              <img
+                src="./assets/gst-portal-registration.png"
+                alt="Screenshot of the official GST Portal New Registration page"
+              />
+            </div>
+            <aside class="evidence-summary-box" style="padding: 16px 20px; gap: 6px;">
+              <h2 style="font-size: 13.5pt;">Next Verification Milestones</h2>
+              <p style="font-size: 9.8pt;">
+                1. Live DOM &amp; contrast audit on New Registration (Chrome DevTools)<br />
+                2. Keyboard &amp; NVDA walkthrough across Part A &amp; Part B tabs<br />
+                3. Automated scan &amp; mobile check at 320 CSS px viewport width
+              </p>
+            </aside>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>GST Ready | Accessibility &amp; Usability Audit | 14 December 2026</span>
+          <span>11</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
