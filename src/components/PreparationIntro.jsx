@@ -1,4 +1,4 @@
-function PreparationIntro({ t, onBack, onOpenHelp, headingRef }) {
+function PreparationIntro({ t, onBack, onOpenHelp, onStartWizard, headingRef }) {
   return (
     <div className="subpage-view">
       <div className="subpage-nav">
@@ -42,11 +42,20 @@ function PreparationIntro({ t, onBack, onOpenHelp, headingRef }) {
         </h2>
         <p className="card-body">{t.portalNoteBody}</p>
         <div className="portal-note-actions">
+          {onStartWizard && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={onStartWizard}
+            >
+              {t.startWizardButton}
+            </button>
+          )}
           <a
             href="https://www.gst.gov.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary"
+            className="btn btn-secondary"
           >
             {t.portalLinkLabel}
           </a>

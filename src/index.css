@@ -1,9 +1,9 @@
 :root {
-  --bg-page: #F7F8FA;
+  --bg-page: #F5F7FA;
   --bg-surface: #FFFFFF;
   --bg-notice: #EEF2F7;
 
-  --navy-primary: #173B65;
+  --navy-primary: #173B63;
   --navy-hover: #102B4B;
   --navy-active: #0C213B;
   --navy-soft: #E8EEF5;
@@ -15,6 +15,14 @@
 
   --border-subtle: #DCE2EA;
   --border-strong: #C4CEDB;
+
+  --error-text: #991B1B;
+  --error-bg: #FEF2F2;
+  --error-border: #DC2626;
+
+  --success-text: #065F46;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
 
   --radius-btn: 8px;
   --radius-card: 10px;
