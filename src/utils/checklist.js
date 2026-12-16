@@ -1,9 +1,9 @@
 export function buildDocumentChecklist(wizardData) {
-  const constitution = wizardData.businessDetails?.constitution || ''
-  const possessionType = wizardData.placeOfBusiness?.possessionType || ''
-  const includeBank = wizardData.bankDetails?.includeBankDetails === 'add'
-  const signatoryProof = wizardData.authorisedSignatory?.authorisationProof || ''
-  const promoterCount = Array.isArray(wizardData.promoters)
+  const constitution = wizardData?.businessDetails?.constitution || ''
+  const possessionType = wizardData?.placeOfBusiness?.possessionType || ''
+  const includeBank = wizardData?.bankDetails?.includeBankDetails === 'add'
+  const signatoryProof = wizardData?.authorisedSignatory?.authorisationProof || ''
+  const promoterCount = Array.isArray(wizardData?.promoters)
     ? wizardData.promoters.length
     : 1
 
@@ -38,7 +38,7 @@ export function buildDocumentChecklist(wizardData) {
 
   if (constitution === 'partnership') {
     items.push({
-      id: 'constitution-proof',
+      id: 'constitution-partnership-deed',
       category: 'business',
       required: true,
       titleKey: 'partnershipDeedTitle',
@@ -46,7 +46,7 @@ export function buildDocumentChecklist(wizardData) {
     })
   } else if (constitution === 'llp') {
     items.push({
-      id: 'constitution-proof',
+      id: 'constitution-llp-docs',
       category: 'business',
       required: true,
       titleKey: 'llpProofTitle',
@@ -58,7 +58,7 @@ export function buildDocumentChecklist(wizardData) {
     constitution === 'opc'
   ) {
     items.push({
-      id: 'constitution-proof',
+      id: 'constitution-company-docs',
       category: 'business',
       required: true,
       titleKey: 'companyProofTitle',
@@ -66,7 +66,7 @@ export function buildDocumentChecklist(wizardData) {
     })
   } else if (constitution === 'societyTrust' || constitution === 'other') {
     items.push({
-      id: 'constitution-proof',
+      id: 'constitution-society-docs',
       category: 'business',
       required: true,
       titleKey: 'societyOtherProofTitle',
@@ -76,7 +76,7 @@ export function buildDocumentChecklist(wizardData) {
 
   if (possessionType === 'owned') {
     items.push({
-      id: 'premises-proof',
+      id: 'premises-owned-proof',
       category: 'premises',
       required: true,
       titleKey: 'ownedPremisesTitle',
@@ -85,7 +85,7 @@ export function buildDocumentChecklist(wizardData) {
   } else if (possessionType === 'rented') {
     items.push(
       {
-        id: 'premises-proof',
+        id: 'premises-rent-agreement',
         category: 'premises',
         required: true,
         titleKey: 'rentedPremisesTitle',
@@ -102,7 +102,7 @@ export function buildDocumentChecklist(wizardData) {
   } else if (possessionType === 'consent' || possessionType === 'shared') {
     items.push(
       {
-        id: 'premises-proof',
+        id: 'premises-consent-noc',
         category: 'premises',
         required: true,
         titleKey: 'consentPremisesTitle',
@@ -120,7 +120,7 @@ export function buildDocumentChecklist(wizardData) {
 
   if (signatoryProof === 'boardResolution') {
     items.push({
-      id: 'signatory-authorisation',
+      id: 'signatory-board-resolution',
       category: 'signatory',
       required: true,
       titleKey: 'boardResolutionTitle',
@@ -128,7 +128,7 @@ export function buildDocumentChecklist(wizardData) {
     })
   } else if (signatoryProof === 'letterOfAuthorisation') {
     items.push({
-      id: 'signatory-authorisation',
+      id: 'signatory-auth-letter',
       category: 'signatory',
       required: true,
       titleKey: 'authLetterTitle',
@@ -137,7 +137,7 @@ export function buildDocumentChecklist(wizardData) {
   }
 
   items.push({
-    id: 'bank-proof',
+    id: includeBank ? 'bank-proof-prepared' : 'bank-proof-optional',
     category: 'bank',
     required: false,
     titleKey: includeBank ? 'bankProofPreparedTitle' : 'bankProofOptionalTitle',
@@ -145,4 +145,9 @@ export function buildDocumentChecklist(wizardData) {
   })
 
   return items
+}
+
+export function pruneCheckedDocumentIds(checkedDocumentIds, wizardData) {
+  const validIds = new Set(buildDocumentChecklist(wizardData).map((item) => item.id))
+  return (checkedDocumentIds || []).filter((id) => validIds.has(id))
 }

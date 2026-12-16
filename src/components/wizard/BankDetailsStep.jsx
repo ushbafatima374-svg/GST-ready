@@ -147,11 +147,18 @@ function BankDetailsStep({
       )}
 
       <section className="card form-section-card" aria-label={t.choiceLabel}>
-        <fieldset className="radio-fieldset">
-          <div className="field-label-row">
-            <legend className="field-label">{t.choiceLabel}</legend>
-            <span className="field-badge is-optional">{optionalTag}</span>
-          </div>
+        <fieldset
+          className="radio-fieldset"
+          aria-describedby={
+            !isAddingBank ? 'bank-choice-optional bank-skipped-hint' : 'bank-choice-optional'
+          }
+        >
+          <legend className="field-label fieldset-legend-row">
+            <span>{t.choiceLabel}</span>
+            <span id="bank-choice-optional" className="field-badge is-optional">
+              {optionalTag}
+            </span>
+          </legend>
           <div className="radio-group radio-group-stack">
             <label className="radio-option">
               <input
@@ -176,7 +183,11 @@ function BankDetailsStep({
           </div>
         </fieldset>
 
-        {!isAddingBank && <p className="field-hint">{t.skippedSummary}</p>}
+        {!isAddingBank && (
+          <p id="bank-skipped-hint" className="field-hint">
+            {t.skippedSummary}
+          </p>
+        )}
       </section>
 
       {isAddingBank && (

@@ -70,31 +70,32 @@ export function validateCalendarDate(
 }
 
 export function validateBusinessDetails(values, referenceDate = new Date()) {
+  const safeValues = values || {}
   const errors = {}
 
-  const legalName = (values.legalName || '').trim()
+  const legalName = (safeValues.legalName || '').trim()
   if (!legalName) {
     errors.legalName = 'legalNameRequired'
   } else if (legalName.length < 2) {
     errors.legalName = 'legalNameTooShort'
   }
 
-  const pan = (values.pan || '').trim().toUpperCase()
+  const pan = (safeValues.pan || '').trim().toUpperCase()
   if (!pan) {
     errors.pan = 'panRequired'
   } else if (!PAN_REGEX.test(pan)) {
     errors.pan = 'panInvalid'
   }
 
-  if (!values.constitution) {
+  if (!safeValues.constitution) {
     errors.constitution = 'constitutionRequired'
   }
 
-  if (!values.state) {
+  if (!safeValues.state) {
     errors.state = 'stateRequired'
   }
 
-  const district = (values.district || '').trim()
+  const district = (safeValues.district || '').trim()
   if (!district) {
     errors.district = 'districtRequired'
   } else if (district.length < 2) {
@@ -102,7 +103,7 @@ export function validateBusinessDetails(values, referenceDate = new Date()) {
   }
 
   const dateValidation = validateCalendarDate(
-    values.commencementDate,
+    safeValues.commencementDate,
     referenceDate,
     'commencementDate',
   )
@@ -110,18 +111,18 @@ export function validateBusinessDetails(values, referenceDate = new Date()) {
     errors.commencementDate = dateValidation.errorKey
   }
 
-  if (!values.reason) {
+  if (!safeValues.reason) {
     errors.reason = 'reasonRequired'
   }
 
-  const email = (values.email || '').trim()
+  const email = (safeValues.email || '').trim()
   if (!email) {
     errors.email = 'emailRequired'
   } else if (!EMAIL_REGEX.test(email)) {
     errors.email = 'emailInvalid'
   }
 
-  const mobile = (values.mobile || '').trim()
+  const mobile = (safeValues.mobile || '').trim()
   if (!mobile) {
     errors.mobile = 'mobileRequired'
   } else if (!MOBILE_REGEX.test(mobile)) {
@@ -134,7 +135,8 @@ export function validateBusinessDetails(values, referenceDate = new Date()) {
   }
 }
 
-export function validatePromoter(promoter, referenceDate = new Date()) {
+export function validatePromoter(promoterInput, referenceDate = new Date()) {
+  const promoter = promoterInput || {}
   const errors = {}
 
   const fullName = (promoter.fullName || '').trim()
@@ -271,7 +273,8 @@ export function validatePromotersList(promoters, referenceDate = new Date()) {
   }
 }
 
-export function validatePlaceOfBusiness(values) {
+export function validatePlaceOfBusiness(valuesInput) {
+  const values = valuesInput || {}
   const errors = {}
 
   const buildingNo = (values.buildingNo || '').trim()
@@ -332,7 +335,8 @@ export function validatePlaceOfBusiness(values) {
   }
 }
 
-export function validateBankDetails(values) {
+export function validateBankDetails(valuesInput) {
+  const values = valuesInput || {}
   if (values.includeBankDetails !== 'add') {
     return { isValid: true, errors: {} }
   }
@@ -377,7 +381,8 @@ export function validateBankDetails(values) {
   }
 }
 
-export function validateAuthorisedSignatory(values, promoters = []) {
+export function validateAuthorisedSignatory(valuesInput, promoters = []) {
+  const values = valuesInput || {}
   const errors = {}
 
   const hasSignatory = Array.isArray(promoters) && promoters.some((p) => p.isAuthorisedSignatory)
@@ -407,7 +412,8 @@ export function validateAuthorisedSignatory(values, promoters = []) {
   }
 }
 
-export function validateGoodsAndServices(values) {
+export function validateGoodsAndServices(valuesInput) {
+  const values = valuesInput || {}
   const errors = {
     goodsById: {},
     servicesById: {},
@@ -447,10 +453,13 @@ export function validateGoodsAndServices(values) {
       }
     }
 
-    if (!hasValidGood && goods[0] && !errors.goodsById[goods[0].id]?.description) {
-      errors.goodsById[goods[0].id] = {
-        ...(errors.goodsById[goods[0].id] || {}),
-        description: 'atLeastOneGoodRequired',
+    if (!hasValidGood) {
+      const targetId = goods[0]?.id || '_empty'
+      if (!errors.goodsById[targetId]?.description) {
+        errors.goodsById[targetId] = {
+          ...(errors.goodsById[targetId] || {}),
+          description: 'atLeastOneGoodRequired',
+        }
       }
     }
   }
@@ -482,14 +491,13 @@ export function validateGoodsAndServices(values) {
       }
     }
 
-    if (
-      !hasValidService &&
-      services[0] &&
-      !errors.servicesById[services[0].id]?.description
-    ) {
-      errors.servicesById[services[0].id] = {
-        ...(errors.servicesById[services[0].id] || {}),
-        description: 'atLeastOneServiceRequired',
+    if (!hasValidService) {
+      const targetId = services[0]?.id || '_empty'
+      if (!errors.servicesById[targetId]?.description) {
+        errors.servicesById[targetId] = {
+          ...(errors.servicesById[targetId] || {}),
+          description: 'atLeastOneServiceRequired',
+        }
       }
     }
   }

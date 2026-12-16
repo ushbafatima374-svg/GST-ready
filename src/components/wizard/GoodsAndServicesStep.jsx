@@ -227,10 +227,10 @@ function GoodsAndServicesStep({
               : 'gs-supply-hint'
           }
         >
-          <div className="field-label-row">
-            <legend className="field-label">{t.fields.supplyType.label}</legend>
+          <legend className="field-label fieldset-legend-row">
+            <span>{t.fields.supplyType.label}</span>
             <span className="field-badge is-required">{requiredTag}</span>
-          </div>
+          </legend>
           <p id="gs-supply-hint" className="field-hint">
             {t.fields.supplyType.hint}
           </p>
@@ -357,6 +357,10 @@ function GoodsAndServicesStep({
                       <button
                         type="button"
                         className="btn-remove-person"
+                        aria-label={t.removeGoodAriaLabel.replace(
+                          '{index}',
+                          String(idx + 1),
+                        )}
                         onClick={() => handleRemoveItem('goodsItems', item.id)}
                       >
                         {t.removeItemButton}
@@ -473,6 +477,10 @@ function GoodsAndServicesStep({
                       <button
                         type="button"
                         className="btn-remove-person"
+                        aria-label={t.removeServiceAriaLabel.replace(
+                          '{index}',
+                          String(idx + 1),
+                        )}
                         onClick={() => handleRemoveItem('servicesItems', item.id)}
                       >
                         {t.removeItemButton}

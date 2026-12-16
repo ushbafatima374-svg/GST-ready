@@ -223,12 +223,14 @@ function AuthorisedSignatoryStep({
             )}
           </FormField>
 
-          <fieldset className="radio-fieldset">
-            <div className="field-label-row">
-              <legend className="field-label">{t.fields.isIndianResident.label}</legend>
+          <fieldset className="radio-fieldset" aria-describedby="as-resident-hint">
+            <legend className="field-label fieldset-legend-row">
+              <span>{t.fields.isIndianResident.label}</span>
               <span className="field-badge is-required">{requiredTag}</span>
-            </div>
-            <p className="field-hint">{t.fields.isIndianResident.hint}</p>
+            </legend>
+            <p id="as-resident-hint" className="field-hint">
+              {t.fields.isIndianResident.hint}
+            </p>
             <div className="radio-group">
               <label className="radio-option">
                 <input

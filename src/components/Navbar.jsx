@@ -28,7 +28,7 @@ function Navbar({ language, onLanguageChange, activeView, onNavigateHome, onOpen
           <span className="brand-name">{t.brandName}</span>
         </button>
 
-        <nav className="header-controls" aria-label={t.languageLabel}>
+        <nav className="header-controls" aria-label={t.mainNavLabel}>
           <div className="lang-switcher" role="group" aria-label={t.languageLabel}>
             <button
               type="button"

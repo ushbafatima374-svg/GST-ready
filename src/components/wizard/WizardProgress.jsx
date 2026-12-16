@@ -33,7 +33,15 @@ function WizardProgress({
         </div>
       </div>
 
-      <div className="wizard-progress-track" aria-hidden="true">
+      <div
+        className="wizard-progress-track"
+        role="progressbar"
+        aria-label={t.progressLabel}
+        aria-valuenow={currentStepIndex + 1}
+        aria-valuemin={1}
+        aria-valuemax={totalSteps}
+        aria-valuetext={stepCounterText}
+      >
         <div
           className="wizard-progress-fill"
           style={{ width: `${progressPercent}%` }}

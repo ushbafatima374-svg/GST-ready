@@ -11,6 +11,7 @@ import {
   WIZARD_STEPS,
 } from './data/wizardConfig'
 import { sanitizeWizardDataForStorage } from './utils/masking'
+import { pruneCheckedDocumentIds } from './utils/checklist'
 import { isWizardStepValid } from './utils/validation'
 import Navbar from './components/Navbar'
 import WelcomeScreen from './components/WelcomeScreen'
@@ -174,10 +175,22 @@ function App() {
   }
 
   const handleUpdateSection = (sectionKey, nextValue) => {
-    setWizardData((prev) => ({
-      ...prev,
-      [sectionKey]: nextValue,
-    }))
+    setWizardData((prev) => {
+      const nextData = {
+        ...prev,
+        [sectionKey]: nextValue,
+      }
+      return {
+        ...nextData,
+        documentChecklist: {
+          ...nextData.documentChecklist,
+          checkedDocumentIds: pruneCheckedDocumentIds(
+            nextData.documentChecklist?.checkedDocumentIds,
+            nextData,
+          ),
+        },
+      }
+    })
   }
 
   const handleSelectSignatory = (promoterId) => {
@@ -242,6 +255,7 @@ function App() {
           {activeView === 'wizard' && (
             <PreparationWizard
               t={t.wizard}
+              opensNewTab={t.meta.opensNewTab}
               wizardData={wizardData}
               currentStepIndex={wizardStepIndex}
               completedStepIds={completedStepIds}

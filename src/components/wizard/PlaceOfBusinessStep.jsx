@@ -386,9 +386,16 @@ function PlaceOfBusinessStep({
                 : undefined
             }
             errorPrefix={t.errorPrefix}
+            extraDescId={
+              selectedPossessionDescription ? 'pob-possession-explanation' : undefined
+            }
             extraContent={
               selectedPossessionDescription && (
-                <div className="option-explanation-box" aria-live="polite">
+                <div
+                  id="pob-possession-explanation"
+                  className="option-explanation-box"
+                  aria-live="polite"
+                >
                   <strong>{t.fields.possessionType.options[values.possessionType]}:</strong>{' '}
                   <span>{selectedPossessionDescription}</span>
                 </div>
@@ -425,12 +432,10 @@ function PlaceOfBusinessStep({
                 : 'pob-activities-hint'
             }
           >
-            <div className="field-label-row">
-              <legend className="field-label">
-                {t.fields.businessActivities.label}
-              </legend>
+            <legend className="field-label fieldset-legend-row">
+              <span>{t.fields.businessActivities.label}</span>
               <span className="field-badge is-required">{requiredTag}</span>
-            </div>
+            </legend>
             <p id="pob-activities-hint" className="field-hint">
               {t.fields.businessActivities.hint}
             </p>

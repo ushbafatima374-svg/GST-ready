@@ -1,4 +1,17 @@
+import { useEffect } from 'react'
+
 function HelpScreen({ t, onBack, onStartPreparation, headingRef }) {
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onBack()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onBack])
+
   return (
     <div className="subpage-view">
       <div className="subpage-nav">
@@ -8,12 +21,12 @@ function HelpScreen({ t, onBack, onStartPreparation, headingRef }) {
         </button>
       </div>
 
-      <section className="subpage-header" aria-labelledby="help-heading">
+      <div className="subpage-header">
         <h1 id="help-heading" ref={headingRef} tabIndex={-1} className="subpage-heading">
           {t.heading}
         </h1>
         <p className="subpage-intro">{t.intro}</p>
-      </section>
+      </div>
 
       <section className="faq-list" aria-label={t.heading}>
         {t.faqs.map((faq) => (

@@ -7,6 +7,7 @@ function ReviewSummaryStep({
   onBack,
   stepCopy,
   t,
+  opensNewTab,
   wizardTranslations,
   buttons,
   headingRef,
@@ -96,6 +97,7 @@ function ReviewSummaryStep({
           className="btn btn-secondary"
         >
           {t.officialPortalButton}
+          {opensNewTab && <span className="sr-only"> ({opensNewTab})</span>}
         </a>
       </div>
 
@@ -108,6 +110,7 @@ function ReviewSummaryStep({
           <button
             type="button"
             className="summary-edit-btn no-print"
+            aria-label={`${t.editButton}: ${t.sections.business}`}
             onClick={() => onEditStep(0)}
           >
             {t.editButton}
@@ -176,6 +179,7 @@ function ReviewSummaryStep({
           <button
             type="button"
             className="summary-edit-btn no-print"
+            aria-label={`${t.editButton}: ${t.sections.promoters}`}
             onClick={() => onEditStep(1)}
           >
             {t.editButton}
@@ -242,6 +246,7 @@ function ReviewSummaryStep({
           <button
             type="button"
             className="summary-edit-btn no-print"
+            aria-label={`${t.editButton}: ${t.sections.premises}`}
             onClick={() => onEditStep(2)}
           >
             {t.editButton}
@@ -286,6 +291,7 @@ function ReviewSummaryStep({
           <button
             type="button"
             className="summary-edit-btn no-print"
+            aria-label={`${t.editButton}: ${t.sections.bank}`}
             onClick={() => onEditStep(3)}
           >
             {t.editButton}
@@ -332,6 +338,7 @@ function ReviewSummaryStep({
           <button
             type="button"
             className="summary-edit-btn no-print"
+            aria-label={`${t.editButton}: ${t.sections.signatory}`}
             onClick={() => onEditStep(4)}
           >
             {t.editButton}
@@ -384,6 +391,7 @@ function ReviewSummaryStep({
           <button
             type="button"
             className="summary-edit-btn no-print"
+            aria-label={`${t.editButton}: ${t.sections.goodsServices}`}
             onClick={() => onEditStep(5)}
           >
             {t.editButton}
@@ -440,6 +448,7 @@ function ReviewSummaryStep({
           <button
             type="button"
             className="summary-edit-btn no-print"
+            aria-label={`${t.editButton}: ${t.sections.checklist}`}
             onClick={() => onEditStep(6)}
           >
             {t.editButton}

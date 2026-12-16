@@ -1,4 +1,17 @@
+import { useEffect } from 'react'
+
 function PreparationIntro({ t, onBack, onOpenHelp, onStartWizard, headingRef }) {
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onBack()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onBack])
+
   return (
     <div className="subpage-view">
       <div className="subpage-nav">
@@ -8,7 +21,7 @@ function PreparationIntro({ t, onBack, onOpenHelp, onStartWizard, headingRef }) 
         </button>
       </div>
 
-      <section className="subpage-header" aria-labelledby="prepare-intro-heading">
+      <div className="subpage-header">
         <p className="hero-eyebrow">{t.eyebrow}</p>
         <h1
           id="prepare-intro-heading"
@@ -19,7 +32,7 @@ function PreparationIntro({ t, onBack, onOpenHelp, onStartWizard, headingRef }) 
           {t.heading}
         </h1>
         <p className="subpage-intro">{t.intro}</p>
-      </section>
+      </div>
 
       <section className="prep-sections-grid" aria-label={t.heading}>
         {t.sections.map((section) => (

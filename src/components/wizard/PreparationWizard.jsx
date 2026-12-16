@@ -13,6 +13,7 @@ import ReviewSummaryStep from './ReviewSummaryStep'
 
 function PreparationWizard({
   t,
+  opensNewTab,
   wizardData,
   currentStepIndex,
   completedStepIds,
@@ -234,6 +235,7 @@ function PreparationWizard({
           onBack={handleStepBack}
           stepCopy={t.steps.reviewSummary}
           t={t.reviewSummary}
+          opensNewTab={opensNewTab}
           wizardTranslations={t}
           buttons={t.buttons}
           headingRef={assignedHeadingRef}

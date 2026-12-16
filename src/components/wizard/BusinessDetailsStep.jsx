@@ -91,6 +91,14 @@ function BusinessDetailsStep({
     }
   }
 
+  const handleDetailsKeyDown = (event) => {
+    if (event.key === 'Escape' && event.currentTarget.open) {
+      event.preventDefault()
+      event.currentTarget.open = false
+      event.currentTarget.querySelector('summary')?.focus()
+    }
+  }
+
   const activeErrorKeys = FIELD_ORDER.filter((key) => Boolean(fieldErrors[key]))
   const selectedConstitutionDescription = values.constitution
     ? t.fields.constitution.optionDescriptions[values.constitution]
@@ -253,15 +261,25 @@ function BusinessDetailsStep({
             hint={t.fields.constitution.hint}
             error={fieldErrors.constitution ? t.errors[fieldErrors.constitution] : undefined}
             errorPrefix={t.errorPrefix}
+            extraDescId={
+              selectedConstitutionDescription ? 'bd-constitution-explanation' : undefined
+            }
             extraContent={
               <div className="field-guide-stack">
                 {selectedConstitutionDescription && (
-                  <div className="option-explanation-box" aria-live="polite">
+                  <div
+                    id="bd-constitution-explanation"
+                    className="option-explanation-box"
+                    aria-live="polite"
+                  >
                     <strong>{t.fields.constitution.options[values.constitution]}:</strong>{' '}
                     <span>{selectedConstitutionDescription}</span>
                   </div>
                 )}
-                <details className="field-guide-details">
+                <details
+                  className="field-guide-details"
+                  onKeyDown={handleDetailsKeyDown}
+                >
                   <summary className="field-guide-summary">
                     {t.fields.constitution.guideSummary}
                   </summary>
@@ -415,15 +433,23 @@ function BusinessDetailsStep({
               hint={t.fields.reason.hint}
               error={fieldErrors.reason ? t.errors[fieldErrors.reason] : undefined}
               errorPrefix={t.errorPrefix}
+              extraDescId={selectedReasonDescription ? 'bd-reason-explanation' : undefined}
               extraContent={
                 <div className="field-guide-stack">
                   {selectedReasonDescription && (
-                    <div className="option-explanation-box" aria-live="polite">
+                    <div
+                      id="bd-reason-explanation"
+                      className="option-explanation-box"
+                      aria-live="polite"
+                    >
                       <strong>{t.fields.reason.options[values.reason]}:</strong>{' '}
                       <span>{selectedReasonDescription}</span>
                     </div>
                   )}
-                  <details className="field-guide-details">
+                  <details
+                    className="field-guide-details"
+                    onKeyDown={handleDetailsKeyDown}
+                  >
                     <summary className="field-guide-summary">
                       {t.fields.reason.guideSummary}
                     </summary>
@@ -462,14 +488,19 @@ function BusinessDetailsStep({
             </FormField>
           </div>
 
-          <fieldset className="radio-fieldset">
-            <div className="field-label-row">
-              <legend className="field-label">
-                {t.fields.casualTaxablePerson.label}
-              </legend>
-              <span className="field-badge is-optional">{optionalTag}</span>
-            </div>
-            <p className="field-hint">{t.fields.casualTaxablePerson.hint}</p>
+          <fieldset
+            className="radio-fieldset"
+            aria-describedby="bd-casual-hint bd-casual-optional"
+          >
+            <legend className="field-label fieldset-legend-row">
+              <span>{t.fields.casualTaxablePerson.label}</span>
+              <span id="bd-casual-optional" className="field-badge is-optional">
+                {optionalTag}
+              </span>
+            </legend>
+            <p id="bd-casual-hint" className="field-hint">
+              {t.fields.casualTaxablePerson.hint}
+            </p>
             <div className="radio-group">
               <label className="radio-option">
                 <input

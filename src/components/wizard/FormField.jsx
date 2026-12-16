@@ -8,14 +8,19 @@ function FormField({
   example,
   error,
   errorPrefix,
+  extraDescId,
   extraContent,
   children,
 }) {
   const hintId = hint ? `${id}-hint` : undefined
   const exampleId = example ? `${id}-example` : undefined
+  const optionalId = !required && optionalTag ? `${id}-optional` : undefined
   const errorId = error ? `${id}-error` : undefined
 
-  const describedBy = [hintId, exampleId, errorId].filter(Boolean).join(' ') || undefined
+  const describedBy =
+    [optionalId, hintId, exampleId, extraDescId, errorId]
+      .filter(Boolean)
+      .join(' ') || undefined
 
   return (
     <div className={`form-field ${error ? 'has-error' : ''}`}>
@@ -23,7 +28,10 @@ function FormField({
         <label htmlFor={id} className="field-label">
           {label}
         </label>
-        <span className={`field-badge ${required ? 'is-required' : 'is-optional'}`}>
+        <span
+          id={optionalId}
+          className={`field-badge ${required ? 'is-required' : 'is-optional'}`}
+        >
           {required ? requiredTag : optionalTag}
         </span>
       </div>

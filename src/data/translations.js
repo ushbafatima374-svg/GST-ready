@@ -3,10 +3,12 @@ export const translations = {
     meta: {
       title: 'GST Ready — GST Registration Preparation Assistant',
       skipToContent: 'Skip to main content',
+      opensNewTab: 'opens in a new tab',
     },
     nav: {
       brandName: 'GST Ready',
       brandHomeLabel: 'GST Ready, return to welcome screen',
+      mainNavLabel: 'Main navigation',
       languageLabel: 'Select language',
       english: 'English',
       hindi: 'हिन्दी',
@@ -843,6 +845,8 @@ export const translations = {
         addGoodButton: '+ Add another good',
         addServiceButton: '+ Add another service',
         removeItemButton: 'Remove',
+        removeGoodAriaLabel: 'Remove good #{index}',
+        removeServiceAriaLabel: 'Remove service #{index}',
         errors: {
           supplyTypeRequired: 'Select whether your business supplies goods, services, or both.',
           atLeastOneGoodRequired: 'Enter at least one goods description.',
@@ -997,10 +1001,12 @@ export const translations = {
     meta: {
       title: 'GST Ready — GST पंजीकरण तैयारी सहायक',
       skipToContent: 'मुख्य सामग्री पर जाएं',
+      opensNewTab: 'नए टैब में खुलेगा',
     },
     nav: {
       brandName: 'GST Ready',
       brandHomeLabel: 'GST Ready, स्वागत स्क्रीन पर लौटें',
+      mainNavLabel: 'मुख्य नेविगेशन',
       languageLabel: 'भाषा चुनें',
       english: 'English',
       hindi: 'हिन्दी',
@@ -1830,6 +1836,8 @@ export const translations = {
         addGoodButton: '+ एक और वस्तु जोड़ें',
         addServiceButton: '+ एक और सेवा जोड़ें',
         removeItemButton: 'हटाएं',
+        removeGoodAriaLabel: 'वस्तु #{index} हटाएं',
+        removeServiceAriaLabel: 'सेवा #{index} हटाएं',
         errors: {
           supplyTypeRequired: 'चुनें कि आपका व्यवसाय वस्तुएं बेचता है, सेवाएं देता है, या दोनों।',
           atLeastOneGoodRequired: 'कम से कम एक वस्तु का विवरण लिखें।',
